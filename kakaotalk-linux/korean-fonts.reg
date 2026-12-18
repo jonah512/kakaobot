@@ -1,0 +1,23 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\FontSubstitutes]
+"Malgun Gothic"="Noto Sans CJK KR"
+"맑은 고딕"="Noto Sans CJK KR"
+"Malgun Gothic Semilight"="Noto Sans CJK KR"
+"Gulim"="Noto Sans CJK KR"
+"굴림"="Noto Sans CJK KR"
+"GulimChe"="Noto Sans Mono CJK KR"
+"Dotum"="Noto Sans CJK KR"
+"돋움"="Noto Sans CJK KR"
+"DotumChe"="Noto Sans Mono CJK KR"
+"Batang"="Noto Serif CJK KR"
+"바탕"="Noto Serif CJK KR"
+"Segoe UI"="Noto Sans CJK KR"
+"MS Shell Dlg"="Noto Sans CJK KR"
+"MS Shell Dlg 2"="Noto Sans CJK KR"
+
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"FontSmoothing"="2"
+"FontSmoothingType"=dword:00000002
+"FontSmoothingGamma"=dword:00000578
+"FontSmoothingOrientation"=dword:00000001
