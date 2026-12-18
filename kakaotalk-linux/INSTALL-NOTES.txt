@@ -1,0 +1,51 @@
+KakaoTalk on this Linux box — install notes
+===========================================
+Date: 2026-12-02 (America/Toronto)
+
+Official Linux client: NONE
+- Kakao official download page lists only Windows and macOS:
+  https://www.kakaocorp.com/page/service/all
+  structured data: operatingSystem "Windows, macOS"
+- Kakao notice 2024-12-13: official PC install paths are only that
+  corporate page and the Microsoft Store:
+  https://pc.kakao.com/talk/notices/ko/2882
+- No Flathub/Snap/Debian package from Kakao. Community Wine/Bottles
+  wrappers exist but are unofficial.
+
+What was installed (not logged in)
+- Debian 13 (trixie) amd64, XFCE over Xvfb/x11vnc, DISPLAY=:4
+- Official Debian Wine 10.0 (wine, wine64, wine32; i386 enabled)
+- Korean locale ko_KR.UTF-8; fonts-wine, fonts-noto-cjk, Nanum already present
+- Official Windows installer from the corporate page button:
+  https://lk.kakaocdn.net/talkpc/talk/qwin64/KakaoTalk_Setup.exe
+  SHA256: 75be4e9cc02201f2d2dacc9ec54aa9cec085330acf5ae68cf914176d46815ffa
+  Local copy: /workspace/kakaotalk-linux/KakaoTalk_Setup.exe
+  Product: KakaoTalk 26.10.0.492 (64-bit Qt6 KakaoTalkUI.exe, build ~2026-11-13)
+- Installed into WINEPREFIX=/home/box/.wine-kakaotalk (win64, per-user)
+  .../drive_c/users/box/AppData/Local/Programs/Kakao/KakaoTalk/bin/KakaoTalkUI.exe
+
+Launch command (do not use until Josh is ready to log in on the phone)
+  /home/box/.local/bin/kakaotalk
+
+Equivalent:
+  DISPLAY=:4 LANG=ko_KR.UTF-8 LC_ALL=ko_KR.UTF-8 \
+  WINEPREFIX=/home/box/.wine-kakaotalk \
+  wine /home/box/.wine-kakaotalk/drive_c/users/box/AppData/Local/Programs/Kakao/KakaoTalk/bin/KakaoTalkUI.exe
+
+Also in the desktop app menu as "KakaoTalk" / "카카오톡".
+The installer was not left running; the app was not started after install,
+so no login window is open.
+
+Caveat: first-run behavior of this new Qt 26.10 client on Wine 10 is untested
+on purpose (login was not opened). If the GUI fails, fallback is Bottles
+(Flathub) or a newer Wine/Proton runner (e.g. Kron4ek Wine 11.x or
+seolcu/kakaotalk-linux). Do not use random third-party "KakaoTalk for Linux" exes.
+
+2026-12-02 rendering/input fix
+- Root cause: Qt Quick D3D11 backend through wined3d doesn't push partial repaints
+  -> typed text/QR invisible. Fix QSG_RHI_BACKEND=opengl + QSG_RENDER_LOOP=basic.
+- Garbled keys: polluted X keymap (Hangul jamo keysyms on spare keycodes from VNC/xdotool);
+  Wine caches keymap at startup. Launcher runs setxkbmap us first.
+- Korean fonts: FontSubstitutes -> Noto Sans CJK KR (korean-fonts.reg). Hangul renders.
+- Korean entry: paste via clipboard works (xclip / noVNC clipboard). xdotool type of
+  Hangul does NOT work (repeats first char). No server-side IME installed.

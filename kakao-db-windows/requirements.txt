@@ -1,0 +1,4 @@
+# Python 3.11+ (64-bit) on Windows 10/11
+sqlcipher3-wheels>=0.5.7   # SQLCipher 4 binding; Windows wheels (win_amd64) for cp39-cp314; import name: sqlcipher3
+psutil>=5.9                # find KakaoTalk.exe / KakaoTalkUI.exe
+tzdata                     # IANA time zones on Windows (only needed for --tz)
