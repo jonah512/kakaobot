@@ -1,0 +1,19 @@
+#!/bin/bash
+# Launch official Windows KakaoTalk (Qt6 UI) under Debian Wine 10. Does not log in by itself.
+set -euo pipefail
+export WINEPREFIX="${WINEPREFIX:-$HOME/.wine-kakaotalk}"
+export DISPLAY="${DISPLAY:-:4}"
+export LANG=ko_KR.UTF-8 LC_ALL=ko_KR.UTF-8
+export WINEDEBUG="${WINEDEBUG:--all}"
+# Fix: Qt Quick's default D3D11 backend (via wined3d on Xvfb/llvmpipe) does not repaint
+# partial updates (typed text, QR code). Use OpenGL RHI + non-threaded render loop
+# (the threaded loop leaves new popup windows blank until a repaint).
+export QSG_RHI_BACKEND=opengl
+export QSG_RENDER_LOOP=basic
+# Wine reads the X keymap once at startup; Hangul keysyms that VNC/xdotool left on spare
+# keycodes make Wine mis-map keys (garbled/duplicated letters). Restore a clean US map first.
+command -v setxkbmap >/dev/null && setxkbmap -layout us -model pc105 || true
+KT="$WINEPREFIX/drive_c/users/box/AppData/Local/Programs/Kakao/KakaoTalk/bin"
+[ -f "$KT/KakaoTalkUI.exe" ] || { echo "KakaoTalk not installed at $KT" >&2; exit 1; }
+cd "$KT"
+exec wine "$KT/KakaoTalkUI.exe" "$@" >>/tmp/kakaotalk.log 2>&1
