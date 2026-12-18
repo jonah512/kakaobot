@@ -1,0 +1,8 @@
+HARD RULES (from Josh) for all KakaoTalk automation here:
+- NEVER delete any chat/message, NEVER leave (채팅방 나가기) any room, NEVER clear history (대화 내용 모두 삭제),
+  NEVER hide/block anything.
+- Right-click menu: only 복사 (copy). Room (≡) menu: only 대화 내용 > 대화 내보내기 (Ctrl+S). Never touch the other items
+  (the same submenu contains "대화 내용 모두 삭제" -- do not click it).
+- No Delete key outside the message input. In the message input only ctrl+a + BackSpace to clear pasted TEST text.
+- NEVER press Enter in a message input unless Josh explicitly approved that exact message.
+- Never click links/ads.
